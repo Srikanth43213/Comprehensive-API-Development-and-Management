@@ -1,0 +1,9 @@
+import { Request, Response, NextFunction } from "express";
+import logger from "../utils/logger";
+
+export function errorHandler(err: any, req: Request, res: Response, next: NextFunction) {
+  logger.error(err.stack || err.message || String(err));
+  const status = err.statusCode || 500;
+  const message = err.message || "Internal Server Error";
+  res.status(status).json({ error: message });
+}
